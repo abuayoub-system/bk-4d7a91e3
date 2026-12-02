@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script>
+(function () {
+  try {
+    var q0 = location.search || '', ref0 = ''; try { ref0 = document.referrer || ''; } catch (e) {}
+    var ua = navigator.userAgent || '', q = q0;
+    var force = /[?&]wvtest=(1|android|ios)/.exec(q);
+    var standalone = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    if (standalone) return;
+    var isIOS = /iPhone|iPad|iPod/.test(ua);
+    var isAndroid = /Android/.test(ua);
+    var inApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|TikTok|Bytedance|BytedanceWebview|Line\/|Snapchat|WhatsApp/i.test(ua);
+    var wvAndroid = isAndroid && /; wv\)/.test(ua);
+    var wvIOS = isIOS && /AppleWebKit/.test(ua) && !/Safari\//.test(ua);
+    var ref = ref0;
+    var fromRef = /(^|\.)(whatsapp\.com|wa\.me|facebook\.com|fb\.com|instagram\.com|l\.facebook\.com|lm\.facebook\.com)(\/|$)/i.test(ref.replace(/^https?:\/\//, ''));
+    var show = !!force || inApp || wvAndroid || wvIOS || fromRef;
+    if (!show) return;
+    if (!force && sessionStorage.getItem('wvx') === '1') return;
+    var ios = force ? force[1] !== 'android' : (isIOS || !isAndroid && wvIOS);
+    if (force && force[1] === '1') ios = isIOS;
+    function go() {
+    var steps = ios
+      ? 'دوس على أيقونة المشاركة <b>⬆︎</b> وبعدين اختار <b>فتح في Safari</b>'
+      : 'دوس على النقط التلاتة <b>⋮</b> فوق وبعدين اختار <b>فتح في Chrome</b>';
+    var d = document.createElement('div');
+    d.id = 'wvbanner'; d.setAttribute('dir', 'rtl');
+    d.style.cssText = 'position:sticky;top:0;z-index:99999;background:#C9A24B;color:#0B1F3A;padding:12px 14px;font:600 14px/1.6 system-ui,Tahoma,sans-serif;display:flex;gap:10px;align-items:flex-start;box-shadow:0 2px 10px rgba(0,0,0,.4)';
+    d.innerHTML = '<div style="flex:1">⚠️ إنت فاتح الصفحة من جوه تطبيق (واتساب/فيسبوك). التثبيت والتصوير والبصمة مش هيشتغلوا هنا.<br>' + steps + '، وبعدين ثبّت التطبيق.</div>' +
+      '<button type="button" id="wvx" aria-label="إغلاق" style="background:#0B1F3A;color:#C9A24B;border:0;border-radius:8px;padding:4px 10px;font-size:16px;cursor:pointer">✕</button>';
+    document.body.insertBefore(d, document.body.firstChild);
+    document.getElementById('wvx').onclick = function () { try { sessionStorage.setItem('wvx', '1'); } catch (e) {} d.remove(); };
+    }
+    if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+  } catch (e) {}
+})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B1F3A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مصاريف أبو أيوب">
+<link rel="icon" type="image/png" sizes="32x32" href="4-ic-6fd568c2.png">
+<link rel="apple-touch-icon" href="5-ic-6cfd9cb6.png">
+<link rel="manifest" id="mf" href="13-mf-ee45b478.webmanifest">
+<title>مصاريف وإيراد أبو أيوب</title>
+<style>
+html, body { margin: 0; min-height: 100%; }
+body { background: #070f1d; font-family: Tahoma, Arial, sans-serif; color: #fff; -webkit-text-size-adjust: 100%; }
+#app { max-width: 560px; margin: 0 auto; padding: 12px 12px 40px; padding-top: max(12px, env(safe-area-inset-top)); }
+.hd { text-align: center; padding: 10px 0 4px; }
+.logo { width: 54px; height: 54px; border-radius: 50%; background: #C9A24B; color: #0B1F3A; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 26px; }
+h1 { margin: 8px 0 0; font-size: 22px; color: #C9A24B; }
+.sub { color: #b9c4d6; font-size: 14px; margin: 2px 0 10px; }
+.card { background: #0F2748; border: 1px solid rgba(201,162,75,.35); border-radius: 16px; padding: 14px; margin: 12px 0; }
+.card h2 { font-size: 17px; margin: 0 0 10px; color: #C9A24B; }
+.in, select.in { width: 100%; box-sizing: border-box; padding: 13px; border-radius: 12px; border: 1px solid #C9A24B; background: #fff; color: #0B1F3A; font-size: 17px; margin: 5px 0; font-family: inherit; }
+.btn { border: 0; border-radius: 12px; padding: 13px 16px; font-size: 17px; font-weight: 700; background: #C9A24B; color: #0B1F3A; cursor: pointer; font-family: inherit; }
+.btn.full { width: 100%; }
+.btn.ghost { background: transparent; color: #C9A24B; border: 1px solid #C9A24B; }
+.btn.red { background: #8b2a2a; color: #fff; }
+.btn.sm { padding: 8px 12px; font-size: 14px; }
+.btn:disabled { opacity: .5; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row > * { min-width: 0; }
+.row .grow { flex: 1; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.tab { border: 2px solid #C9A24B; background: transparent; color: #fff; border-radius: 14px; padding: 12px 6px; font-size: 17px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.tab.on { background: #C9A24B; color: #0B1F3A; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat { background: #0B1F3A; border-radius: 12px; padding: 10px; text-align: center; }
+.stat b { display: block; font-size: 20px; color: #C9A24B; direction: ltr; }
+.stat span { font-size: 12px; color: #b9c4d6; }
+.stat.wide { grid-column: 1 / -1; }
+.item { display: flex; gap: 8px; align-items: center; padding: 10px 2px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.item .nm { flex: 1; font-size: 16px; }
+.item .am { font-weight: 700; color: #C9A24B; direction: ltr; }
+.tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; background: rgba(201,162,75,.2); color: #e8cf8f; margin-inline-start: 6px; }
+.small { font-size: 13px; color: #b9c4d6; }
+.err { background: #7a1f1f; padding: 10px; border-radius: 10px; margin: 10px 0; }
+.ok { color: #8be0a8; }
+.warn { background: rgba(201,162,75,.18); border: 1px solid #C9A24B; padding: 10px; border-radius: 10px; margin: 8px 0; font-size: 14px; }
+.bar { height: 10px; border-radius: 6px; background: #C9A24B; margin-top: 4px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl th { color: #C9A24B; text-align: start; padding: 6px 4px; border-bottom: 1px solid rgba(201,162,75,.5); font-size: 13px; }
+.tbl td { padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.num { direction: ltr; text-align: end; unicode-bidi: plaintext; }
+.thumb { width: 100%; max-height: 260px; object-fit: contain; border-radius: 12px; background: #000; }
+.ocrrow { display: grid; grid-template-columns: 1fr 90px; gap: 6px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+.ocrrow .in { margin: 2px 0; padding: 10px; font-size: 15px; }
+.ocrrow .full { grid-column: 1 / -1; display: flex; gap: 6px; }
+.ocrrow .full select { flex: 1; }
+.miss { border: 2px solid #e5484d !important; }
+.lock { position: fixed; inset: 0; background: #070f1d; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+.lock .box { width: 100%; max-width: 340px; }
+.pin { letter-spacing: 10px; text-align: center; font-size: 26px; direction: ltr; }
+.center { text-align: center; }
+.mt { margin-top: 10px; }
+.spin { text-align: center; color: #C9A24B; padding: 30px 0; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  'use strict';
+  var API = "https://script.google.com/macros/s/AKfycbyuMst0lYsGy1qiHpxBWTScSBpTZAT3ii-0Vx-_e77UNKYde5wo2fScB9tDX-iLbhvJ9Q/exec";
+  var FILES = { sw: "2-sw-d09b60a2.js", i192: "6-ic-e9cb3aec.png", i512: "7-ic-abacf8e7.png", mask: "8-ic-087d9cfd.png" };
+  var CATS = ['خامات', 'مرتبات', 'إيجار', 'كهربا ومياه', 'صيانة', 'أخرى'];
+  var DAYN = ['الأحد', 'الاثنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+  var MONN = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var app = document.getElementById('app');
+
+  /* ---------- key ---------- */
+  var KEY = '';
+  function cleanKey(s) { s = String(s || ''); try { s = decodeURIComponent(s); } catch (e) { } return s.replace(/^[#?]+/, '').replace(/^(k|key)=/, '').replace(/[^A-Za-z0-9_\-]/g, ''); }
+  function qKey() { try { var m = /[?&](?:k|key)=([^&#]*)/.exec(location.search || ''); return m ? cleanKey(m[1]) : ''; } catch (e) { return ''; } }
+  try {
+    var hh = cleanKey(location.hash), qq = qKey();
+    if (!hh && qq) { hh = qq; try { history.replaceState(null, '', location.pathname + '#' + qq); } catch (e0) { } }
+    if (hh) { try { localStorage.setItem('ex-key', hh); } catch (e2) { } KEY = hh; } else { KEY = cleanKey(localStorage.getItem('ex-key')); }
+  } catch (e1) { KEY = cleanKey(location.hash) || qKey(); }
+
+  /* ---------- state ---------- */
+  var S = { role: '', tab: 'day', date: '', today: '', day: null, dash: null, pay: null, payErr: '', month: '', busy: false, err: '', msg: '',
+            rev: '', nm: '', am: '', cat: 'خامات', edit: null, ocr: null, locked: false, lockMode: '', lockErr: '', loading: true, payLoading: false };
+  var PWA = { prompt: null };
+
+  /* ---------- helpers ---------- */
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function fmt(n) { if (n === null || n === undefined || n === '') return '—'; n = Number(n) || 0; var s = (Math.round(n * 100) / 100).toString(); var p = s.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return p.join('.'); }
+  function dname(d) { return DAYN[new Date(d + 'T12:00:00Z').getUTCDay()]; }
+  function dlabel(d) { var p = d.split('-'); return dname(d) + ' ' + (+p[2]) + '/' + (+p[1]); }
+  function mlabel(m) { var p = m.split('-'); return MONN[+p[1] - 1] + ' ' + p[0]; }
+  function addMonth(m, n) { var p = m.split('-'); var t = new Date(Date.UTC(+p[0], +p[1] - 1 + n, 1)); return t.getUTCFullYear() + '-' + ('0' + (t.getUTCMonth() + 1)).slice(-2); }
+  function digits(s) { return String(s || '').replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 1632); }).replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 1776); }).replace(/٫/g, '.').replace(/٬/g, ''); }
+  function numOrNull(v) { v = digits(v).replace(/,/g, '').trim(); if (v === '') return null; var n = Number(v); return isFinite(n) ? n : null; }
+  function opts(sel) { return CATS.map(function (c) { return '<option' + (c === sel ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join(''); }
+  function guessCat(n) {
+    n = String(n || '');
+    if (/مرتب|يومي|سلف|عامل|راتب/.test(n)) return 'مرتبات';
+    if (/ايجار|إيجار|أيجار/.test(n)) return 'إيجار';
+    if (/كهرب|نور|مياه|ميه|غاز|انترنت|إنترنت/.test(n)) return 'كهربا ومياه';
+    if (/صيان|تصليح|إصلاح|اصلاح|سباك|كهربائي/.test(n)) return 'صيانة';
+    if (/فاكه|فراول|مانج|برتقال|ليمون|جوا|موز|عنب|رمان|خضار|قصب|تمر|سكر|ثلج|كوب|اكواب|أكواب|علب|علبه|شنط|كياس|مواد|خامات|لبن|عسل|ازاز|زجاج|ورق/.test(n)) return 'خامات';
+    return 'أخرى';
+  }
+
+  function api(fn, args, ms) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; reject(new Error('timeout')); } }, ms || 45000);
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ k: KEY, fn: fn, args: args || {} }) })
+        .then(function (r) { return r.json(); })
+        .then(function (b) { if (done) return; done = true; clearTimeout(timer); if (!b.ok) reject(new Error(b.error || 'حصلت مشكلة')); else resolve(b.data); })
+        .catch(function () { if (done) return; done = true; clearTimeout(timer); reject(new Error('network')); });
+    });
+  }
+  var NETERR = 'مش قادر يوصل للسيرفر. اتأكد من النت وحاول تاني.';
+  function emsg(e) { var m = e && e.message; if (m === 'network' || m === 'timeout') return NETERR; return m || 'حصلت مشكلة'; }
+
+  /* ---------- PWA ---------- */
+  function standalone() { try { return window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches; } catch (e) { return false; } }
+  function dirUrl() { return location.origin + location.pathname.replace(/[^\/]*$/, ''); }
+  function setManifest() {
+    try {
+      var d = dirUrl(), kh = 0, i;
+      for (i = 0; i < KEY.length; i++) kh = (kh * 31 + KEY.charCodeAt(i)) % 1000003;
+      var admin = S.role === 'admin';
+      var m = { id: d + '?app=' + kh, name: admin ? 'مصاريف وإيراد أبو أيوب (المسؤول)' : 'مصاريف أبو أيوب', short_name: admin ? 'المصاريف' : 'مصاريف', lang: 'ar', dir: 'rtl',
+        start_url: d + location.pathname.replace(/^.*\//, '') + '#' + KEY, scope: d, display: 'standalone', orientation: 'portrait', theme_color: '#0B1F3A', background_color: '#0B1F3A',
+        icons: [{ src: d + FILES.i192, sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: d + FILES.i512, sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: d + FILES.mask, sizes: '512x512', type: 'image/png', purpose: 'maskable' }] };
+      var url = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/manifest+json' }));
+      var l = document.getElementById('mf'); if (l) l.setAttribute('href', url);
+    } catch (e) { }
+  }
+  function installHtml() {
+    if (standalone()) return '';
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+    var h = '<div class="card"><h2>ثبّت التطبيق على موبايلك</h2>';
+    if (PWA.prompt) h += '<button type="button" class="btn full" data-act="install">تثبيت التطبيق</button>';
+    else if (ios) h += '<div class="small">من Safari: اضغط زر المشاركة (المربع والسهم) ثم "إضافة إلى الشاشة الرئيسية". هيفتح بعد كده كأبلكيشن من الأيقونة.</div>';
+    else h += '<div class="small">من قايمة المتصفح (النقط التلاتة فوق) اختار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".</div>';
+    return h + '</div>';
+  }
+
+  /* ---------- lock (admin only) ---------- */
+  function lockCfg() { try { return JSON.parse(localStorage.getItem('ex-lock-' + KEY.slice(0, 6)) || 'null'); } catch (e) { return null; } }
+  function saveLock(c) { try { localStorage.setItem('ex-lock-' + KEY.slice(0, 6), JSON.stringify(c)); } catch (e) { } }
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  function b64(buf) { var s = ''; new Uint8Array(buf).forEach(function (b) { s += String.fromCharCode(b); }); return btoa(s); }
+  function unb64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; }
+  function hashPin(pin, salt) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveBits']).then(function (k) {
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(salt), iterations: 50000, hash: 'SHA-256' }, k, 256);
+    }).then(hex);
+  }
+  function bioOk() { return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create); }
+  function setupBio() {
+    var chall = crypto.getRandomValues(new Uint8Array(32));
+    return navigator.credentials.create({ publicKey: { challenge: chall, rp: { name: 'مصاريف أبو أيوب', id: location.hostname }, user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'owner', displayName: 'المسؤول' },
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, timeout: 60000, attestation: 'none' } })
+      .then(function (c) { return b64(c.rawId); });
+  }
+  function tryBio() {
+    var c = lockCfg();
+    if (!c || !c.cred) return Promise.reject(new Error('no'));
+    var chall = crypto.getRandomValues(new Uint8Array(32));
+    return navigator.credentials.get({ publicKey: { challenge: chall, rpId: location.hostname, allowCredentials: [{ type: 'public-key', id: unb64(c.cred), transports: ['internal'] }], userVerification: 'required', timeout: 60000 } });
+  }
+  function initLock() {
+    if (S.role !== 'admin') { S.locked = false; return; }
+    var c = lockCfg();
+    var skipped = false; try { skipped = localStorage.getItem('ex-lock-skip') === '1'; } catch (e) { }
+    if (c && c.hash) { S.locked = true; S.lockMode = 'unlock'; try { sessionStorage.removeItem('ex-unlocked'); } catch (e) { } }
+    else if (!skipped) { S.locked = true; S.lockMode = 'setup'; }
+  }
+  function lockHtml() {
+    var h = '<div class="lock"><div class="box"><div class="logo">م</div><h1>مصاريف أبو أيوب</h1>';
+    if (S.lockMode === 'setup') {
+      h += '<div class="sub">اقفل تطبيق المسؤول برقم سري. هتدخل بيه، وبالبصمة أو الوش لو موبايلك بيدعم.</div>' +
+        '<input class="in pin" id="pin1" type="password" inputmode="numeric" maxlength="8" placeholder="رقم سري (٤ لـ ٨ أرقام)" autocomplete="off">' +
+        '<input class="in pin" id="pin2" type="password" inputmode="numeric" maxlength="8" placeholder="أكتبه تاني" autocomplete="off">' +
+        (bioOk() ? '<label class="small" style="display:flex;gap:8px;align-items:center;justify-content:center;margin:8px 0"><input type="checkbox" id="bio" checked> فعّل البصمة / الوش كمان</label>' : '') +
+        (S.lockErr ? '<div class="err">' + esc(S.lockErr) + '</div>' : '') +
+        '<button class="btn full mt" data-act="setpin">تفعيل القفل</button>' +
+        '<button class="btn ghost full mt" data-act="skiplock">مش دلوقتي</button>' +
+        '<div class="small mt">القفل ده بيحمي من أي حد يمسك موبايلك. الرقم محفوظ على الموبايل ده بس، ولو نسيته امسح بيانات الموقع وافتح اللينك تاني.</div>';
+    } else {
+      var c = lockCfg();
+      h += '<div class="sub">التطبيق مقفول</div>';
+      if (c && c.cred) h += '<button class="btn full" data-act="bio">فتح بالبصمة / الوش</button><div class="small mt">أو اكتب الرقم السري</div>';
+      h += '<input class="in pin" id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="الرقم السري" autocomplete="off">' +
+        (S.lockErr ? '<div class="err">' + esc(S.lockErr) + '</div>' : '') +
+        '<button class="btn full mt" data-act="unlock">فتح</button>';
+    }
+    return h + '</div></div>';
+  }
+  function doSetPin() {
+    var p1 = (document.getElementById('pin1') || {}).value || '', p2 = (document.getElementById('pin2') || {}).value || '';
+    var wantBio = !!(document.getElementById('bio') && document.getElementById('bio').checked);
+    if (!/^\d{4,8}$/.test(p1)) { S.lockErr = 'الرقم السري لازم يبقى من ٤ لـ ٨ أرقام.'; render(); return; }
+    if (p1 !== p2) { S.lockErr = 'الرقمين مش زي بعض.'; render(); return; }
+    var salt = hex(crypto.getRandomValues(new Uint8Array(12)));
+    hashPin(p1, salt).then(function (h) {
+      var c = { salt: salt, hash: h, cred: '' };
+      var fin = function () { saveLock(c); S.locked = false; S.lockErr = ''; try { sessionStorage.setItem('ex-unlocked', '1'); } catch (e) { } render(); };
+      if (wantBio) { setupBio().then(function (id) { c.cred = id; fin(); }, function () { fin(); }); } else fin();
+    });
+  }
+  function doUnlock() {
+    var p = (document.getElementById('pin') || {}).value || '', c = lockCfg();
+    if (!c) { S.locked = false; render(); return; }
+    hashPin(p, c.salt).then(function (h) {
+      if (h === c.hash) { S.locked = false; S.lockErr = ''; render(); } else { S.lockErr = 'الرقم السري غلط.'; render(); }
+    });
+  }
+  var hiddenAt = 0;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) hiddenAt = Date.now();
+    else if (hiddenAt && Date.now() - hiddenAt > 60000 && S.role === 'admin') { var c = lockCfg(); if (c && c.hash) { S.locked = true; S.lockMode = 'unlock'; S.lockErr = ''; render(); } }
+  });
+
+  /* ---------- rendering ---------- */
+  function ocrHtml() {
+    var o = S.ocr;
+    if (!o) return '';
+    var h = '<div class="card"><h2>راجع البنود قبل الحفظ</h2>';
+    if (o.thumb) h += '<img class="thumb" src="' + o.thumb + '" alt="">';
+    if (o.busy) h += '<div class="spin">بقرا النوتة... ممكن ياخد نص دقيقة</div>';
+    else {
+      if (o.note) h += '<div class="warn">' + esc(o.note) + '</div>';
+      h += '<div class="small">اتأكد من كل اسم ومبلغ. أي مبلغ مش واضح سيبته فاضي: اكتبه إنت. مفيش حاجة بتتسجل غير لما تدوس حفظ.</div>';
+      o.rows.forEach(function (r, i) {
+        h += '<div class="ocrrow"><input class="in" data-o="nm" data-i="' + i + '" value="' + esc(r.name) + '" placeholder="البند">' +
+          '<input class="in num' + (r.amount === '' ? ' miss' : '') + '" data-o="am" data-i="' + i + '" inputmode="decimal" value="' + esc(r.amount) + '" placeholder="المبلغ">' +
+          '<div class="full"><select class="in" data-o="cat" data-i="' + i + '">' + opts(r.cat) + '</select><button class="btn red sm" data-act="orow-del" data-i="' + i + '">حذف</button></div></div>';
+      });
+      if (o.nums && o.nums.length) { h += '<div class="small mt">أرقام اتقرت من الصورة (دوس على رقم يتحط في أول بند من غير مبلغ):</div><div class="row" style="flex-wrap:wrap;margin-top:6px">'; o.nums.forEach(function (n, k) { h += '<button class="btn ghost sm" data-act="chip" data-i="' + k + '">' + esc(n) + '</button>'; }); h += '</div>'; }
+      h += '<div class="row mt"><button class="btn ghost grow" data-act="orow-add">+ بند</button></div>';
+      var ok = o.rows.length > 0 && o.rows.every(function (r) { return String(r.name).trim() && numOrNull(r.amount) !== null; });
+      h += '<div class="row mt"><button class="btn grow" data-act="osave"' + ((ok && !S.busy) ? '' : ' disabled') + '>حفظ ' + o.rows.length + ' بند</button><button class="btn ghost" data-act="ocancel">إلغاء</button></div>';
+      if (!ok && o.rows.length) h += '<div class="small mt">الحفظ هيشتغل لما كل بند يبقى له اسم ومبلغ.</div>';
+    }
+    return h + '</div>';
+  }
+
+  function dayHtml() {
+    var d = S.day, h = '';
+    if (!d) return '<div class="spin">جاري التحميل...</div>';
+    var canEdit = S.role === 'admin' || d.date === d.today;
+    var tot = 0, miss = 0;
+    d.items.forEach(function (it) { if (it.amount === null) miss++; else tot += it.amount; });
+    h += '<div class="card"><h2>' + esc(dlabel(d.date)) + (d.date === d.today ? ' (النهارده)' : '') + '</h2>' +
+      '<div class="grid2"><div class="stat"><b>' + fmt(d.revenue) + '</b><span>إيراد اليوم</span></div><div class="stat"><b>' + fmt(tot) + '</b><span>مصاريف اليوم</span></div></div></div>';
+    h += '<div class="card"><h2>إيراد اليوم</h2><div class="row"><input class="in grow num" id="rev" inputmode="decimal" placeholder="بيع النهارده كام؟" value="' + esc(S.rev) + '"><button class="btn" data-act="saverev"' + (S.busy ? ' disabled' : '') + '>حفظ</button></div>' +
+      (d.revenue !== null ? '<div class="small ok mt">المسجل: ' + fmt(d.revenue) + ' جنيه. اكتب رقم جديد واضغط حفظ لتعديله، أو سيبه فاضي واضغط حفظ لمسحه.</div>' : '<div class="small mt">لسه ما اتسجلش إيراد لليوم ده.</div>') + '</div>';
+    h += '<div class="card"><h2>إضافة مصروف</h2><input class="in" id="nm" placeholder="البند (مثلا: فاكهة)" value="' + esc(S.nm) + '"><div class="row"><input class="in grow num" id="am" inputmode="decimal" placeholder="المبلغ" value="' + esc(S.am) + '"><select class="in grow" id="cat">' + opts(S.cat) + '</select></div>' +
+      '<button class="btn full mt" data-act="add"' + (S.busy ? ' disabled' : '') + '>إضافة المصروف</button></div>';
+    h += '<div class="card"><h2>صوّر نوتة المصاريف</h2><div class="small">صوّر الصفحة، هقرا البنود وتراجعها قبل الحفظ. لو الخط مش واضح اكتب البنود بنفسك وإنت شايف الصورة.</div>' +
+      '<input type="file" id="cam" accept="image/*" capture="environment" style="display:none"><button class="btn full mt" data-act="cam">📷 تصوير النوتة</button></div>';
+    h += ocrHtml();
+    h += '<div class="card"><h2>مصاريف اليوم (' + d.items.length + ')</h2>';
+    if (!d.items.length) h += '<div class="small">مفيش مصاريف متسجلة.</div>';
+    d.items.forEach(function (it) {
+      if (S.edit === it.id) {
+        h += '<div class="ocrrow"><input class="in" id="enm" value="' + esc(it.name) + '"><input class="in num" id="eam" inputmode="decimal" value="' + esc(it.amount === null ? '' : it.amount) + '">' +
+          '<div class="full"><select class="in" id="ecat">' + opts(it.cat) + '</select><button class="btn sm" data-act="esave" data-id="' + esc(it.id) + '">حفظ</button><button class="btn ghost sm" data-act="ecancel">إلغاء</button></div></div>';
+      } else {
+        h += '<div class="item"><div class="nm">' + esc(it.name) + '<span class="tag">' + esc(it.cat) + '</span></div><div class="am">' + fmt(it.amount) + '</div>' +
+          (canEdit ? '<button class="btn ghost sm" data-act="edit" data-id="' + esc(it.id) + '">تعديل</button><button class="btn red sm" data-act="del" data-id="' + esc(it.id) + '">حذف</button>' : '') + '</div>';
+      }
+    });
+    if (d.items.length) h += '<div class="item"><div class="nm"><b>الإجمالي</b></div><div class="am">' + fmt(tot) + '</div></div>';
+    if (d.photos.length) { h += '<div class="small mt">صور النوتة: '; d.photos.forEach(function (p, i) { h += '<a style="color:#C9A24B" target="_blank" rel="noopener" href="' + esc(p.url) + '">صورة ' + (i + 1) + '</a> '; }); h += '</div>'; }
+    return h + '</div>';
+  }
+
+  function dashHtml() {
+    var D = S.dash, h = '';
+    h += '<div class="card"><div class="row"><button class="btn ghost sm" data-act="mprev">‹</button><div class="grow center"><b>' + esc(mlabel(S.month)) + '</b></div><button class="btn ghost sm" data-act="mnext">›</button></div></div>';
+    if (!D) return h + '<div class="spin">جاري تحميل اللوحة...</div>';
+    var t = D.totals, net = (t.rev || t.exp) ? (t.rev - t.exp) : null;
+    h += '<div class="card"><h2>ملخص الشهر</h2><div class="grid2">' +
+      '<div class="stat"><b>' + (t.rev || D.days.some(function (x) { return x.rev !== null; }) ? fmt(t.rev) : '—') + '</b><span>الإيراد المسجل</span></div>' +
+      '<div class="stat"><b>' + fmt(t.exp) + '</b><span>المصاريف المسجلة</span></div>' +
+      '<div class="stat wide"><b>' + (net === null ? '—' : fmt(net)) + '</b><span>صافي النقدية المسجلة (الإيراد − المصاريف)</span></div></div>' +
+      (t.noRevDays ? '<div class="warn">فيه ' + t.noRevDays + ' يوم فيه مصاريف ومفيش إيراد متسجل. الصافي ممكن يكون أقل من الحقيقي.</div>' : '') +
+      '<div class="small mt">الأرقام دي المسجل في التطبيق بس. المرتبات مش محسوبة هنا (شوف الكارت الجاي).</div></div>';
+    h += '<div class="card"><h2>النهارده</h2><div class="grid2"><div class="stat"><b>' + fmt(D.todayRow.rev) + '</b><span>إيراد</span></div><div class="stat"><b>' + fmt(D.todayRow.exp) + '</b><span>مصاريف</span></div></div></div>';
+    h += '<div class="card"><h2>الأسابيع (من السبت)</h2>';
+    if (!D.weeks.length) h += '<div class="small">مفيش بيانات.</div>'; else {
+      h += '<table class="tbl"><tr><th>الأسبوع من</th><th class="num">إيراد</th><th class="num">مصاريف</th></tr>';
+      D.weeks.forEach(function (w) { h += '<tr><td>' + esc(dlabel(w.from)) + '</td><td class="num">' + fmt(w.rev) + '</td><td class="num">' + fmt(w.exp) + '</td></tr>'; });
+      h += '</table>';
+    }
+    h += '</div><div class="card"><h2>المصاريف حسب النوع</h2>';
+    if (!D.cats.length) h += '<div class="small">مفيش مصاريف.</div>';
+    var mx = D.cats.length ? D.cats[0].amount : 1;
+    D.cats.forEach(function (c) { h += '<div class="mt"><div class="row"><div class="grow">' + esc(c.cat) + '</div><div class="num"><b>' + fmt(c.amount) + '</b></div></div><div class="bar" style="width:' + Math.max(3, Math.round(c.amount / mx * 100)) + '%"></div></div>'; });
+    h += '</div><div class="card"><h2>اليومي</h2>';
+    if (!D.days.length) h += '<div class="small">مفيش بيانات.</div>'; else {
+      h += '<table class="tbl"><tr><th>اليوم</th><th class="num">إيراد</th><th class="num">مصاريف</th></tr>';
+      D.days.slice().reverse().forEach(function (x) { h += '<tr data-act="goday" data-d="' + esc(x.d) + '" style="cursor:pointer"><td>' + esc(dlabel(x.d)) + '</td><td class="num">' + fmt(x.rev) + '</td><td class="num">' + fmt(x.exp) + '</td></tr>'; });
+      h += '</table><div class="small mt">دوس على يوم عشان تفتحه وتعدله.</div>';
+    }
+    h += '</div>';
+    h += '<div class="card"><h2>المرتبات (من نظام الحضور)</h2>';
+    if (S.payLoading) h += '<div class="spin">بقرا شيتات الحضور... (ممكن ياخد ١٥ ثانية)</div>';
+    else if (S.payErr) h += '<div class="err">' + esc(S.payErr) + '</div><button class="btn ghost full" data-act="payreload">حاول تاني</button>';
+    else if (S.pay) {
+      var P = S.pay;
+      h += '<div class="grid2"><div class="stat"><b>' + fmt(P.advances) + '</b><span>سلف وسحوبات اتدفعت للعمال</span></div><div class="stat"><b>' + fmt(P.estimate) + '</b><span>تقدير المرتبات المستحقة</span></div></div>' +
+        '<div class="small mt">السلف مأخوذة من شيتات الحضور وبتتحسب لوحدها. التقدير (ساعات الحضور ÷ ساعات اليوم × اليومية) مجرد تقدير ومش داخل في صافي النقدية لحد ما نتفق على طريقة حساب المرتبات. لو كتبت مرتبات في المصاريف هنا، متتحسبش مرتين.</div>';
+      var any = P.workers.filter(function (w) { return w.name || w.advances || w.hours; });
+      if (any.length) { h += '<table class="tbl mt"><tr><th>العامل</th><th class="num">سلف</th><th class="num">تقدير</th></tr>'; any.forEach(function (w) { h += '<tr><td>' + esc(w.name || ('عامل ' + w.n)) + '</td><td class="num">' + fmt(w.advances) + '</td><td class="num">' + fmt(w.est) + '</td></tr>'; }); h += '</table>'; }
+      if (P.sheetFrom && (S.month + '-01' < P.sheetFrom || S.month > P.sheetTo.slice(0, 7))) h += '<div class="warn">شيتات الحضور بتغطي من ' + esc(P.sheetFrom) + ' لحد ' + esc(P.sheetTo) + '، والشهر ده خارجها.</div>';
+      h += '<button class="btn ghost full mt" data-act="payforce">تحديث من الشيتات</button>';
+    }
+    return h + '</div>';
+  }
+
+  function render() {
+    if (!KEY) { app.innerHTML = noKeyHtml(); return; }
+    var h = '<div class="hd"><div class="logo">م</div><h1>مصاريف وإيراد أبو أيوب</h1><div class="sub">' + (S.role === 'admin' ? 'المسؤول' : 'تسجيل اليوم') + '</div></div>';
+    if (S.err) h += '<div class="err">' + esc(S.err) + ' <button class="btn ghost sm" data-act="retry">حاول تاني</button></div>';
+    if (S.msg) h += '<div class="card ok">' + esc(S.msg) + '</div>';
+    if (S.loading && !S.day) h += '<div class="spin">جاري التحميل...</div>';
+    else {
+      if (S.role === 'admin') h += '<div class="tabs"><button class="tab' + (S.tab === 'dash' ? ' on' : '') + '" data-act="tab" data-t="dash">لوحة التحكم</button><button class="tab' + (S.tab === 'day' ? ' on' : '') + '" data-act="tab" data-t="day">إدخال يوم</button></div>';
+      if (S.role === 'admin' && S.tab === 'day') h += '<div class="card"><input class="in" type="date" id="dpick" value="' + esc(S.date) + '"></div>';
+      h += (S.role === 'admin' && S.tab === 'dash') ? dashHtml() : dayHtml();
+      h += installHtml();
+    }
+    var keep = document.activeElement && document.activeElement.id; var kv = keep ? document.activeElement.value : null;
+    app.innerHTML = h + (S.locked ? lockHtml() : '');
+    if (S.locked) document.body.style.overflow = 'hidden'; else document.body.style.overflow = '';
+    if (keep && kv !== null) { var el = document.getElementById(keep); if (el && !S.locked) { try { el.focus(); } catch (e) { } } }
+  }
+  function noKeyHtml() {
+    return '<div class="hd"><div class="logo">م</div><h1>مصاريف وإيراد أبو أيوب</h1></div><div class="card"><h2>الرابط ناقص</h2><div class="small">الصق كود الدخول اللي وصلك.</div><input class="in" id="code" placeholder="الصق كود الدخول" autocomplete="off"><button class="btn full mt" data-act="code">دخول</button></div>';
+  }
+
+  /* ---------- actions ---------- */
+  function setDay(d) { S.day = d; S.date = d.date; S.today = d.today; S.rev = d.revenue === null ? '' : String(d.revenue); }
+  function loadDay(date, quiet) {
+    if (!quiet) { S.loading = true; render(); }
+    return api('dayView', { date: date || S.date || '' }).then(function (d) {
+      var first = !S.role; S.role = d.role; setDay(d); S.loading = false; S.err = '';
+      if (first) { initLock(); setManifest(); }
+      render();
+    }).catch(function (e) { S.loading = false; S.err = emsg(e); render(); });
+  }
+  function loadDash(force) {
+    S.dash = null; S.payLoading = true; S.pay = null; S.payErr = ''; render();
+    api('dash', { month: S.month }).then(function (d) { S.dash = d; render(); }).catch(function (e) { S.err = emsg(e); render(); });
+    api('payroll', { month: S.month, force: !!force }, 90000).then(function (p) { S.pay = p; S.payLoading = false; render(); }).catch(function (e) { S.payErr = emsg(e); S.payLoading = false; render(); });
+  }
+  function run(p, okmsg) {
+    S.busy = true; S.err = ''; S.msg = ''; render();
+    return p.then(function (d) { S.busy = false; if (d && d.items) setDay(d); if (okmsg) { S.msg = okmsg; setTimeout(function () { if (S.msg === okmsg) { S.msg = ''; render(); } }, 2500); } render(); return d; })
+      .catch(function (e) { S.busy = false; S.err = emsg(e); render(); });
+  }
+  function val(id) { var e = document.getElementById(id); return e ? e.value : ''; }
+
+  function readFile(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var mx = 1800, w = img.naturalWidth, h = img.naturalHeight, sc = Math.min(1, mx / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        var data = c.toDataURL('image/jpeg', 0.82);
+        resolve({ thumb: data, b64: data.split(',')[1] });
+      };
+      img.onerror = function () { reject(new Error('الصورة مش بتفتح. جرب تصوّر تاني.')); };
+      img.src = url;
+    });
+  }
+  function parseOcr(text) {
+    var rows = [], nums = [], lines = digits(text).split(/\r?\n/);
+    lines.forEach(function (ln) {
+      ln = ln.replace(/[|_~•·●■□]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (ln.length < 1) return;
+      if (/^\d+(?:\.\d+)?$/.test(ln)) { nums.push(ln); return; }
+      var m = ln.match(/\d+(?:\.\d+)?/g);
+      if (!m) { if (/[\u0600-\u06FFa-zA-Z]{2,}/.test(ln)) rows.push({ name: ln, amount: '', cat: guessCat(ln) }); return; }
+      var amt = m[m.length - 1], idx = ln.lastIndexOf(amt);
+      var name = (ln.slice(0, idx) + ' ' + ln.slice(idx + amt.length)).replace(/جنيه|ج\.م|جم|EGP|LE/gi, ' ').replace(/[-–=:.,،]+/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!name) { nums.push(amt); return; }
+      rows.push({ name: name, amount: amt, cat: guessCat(name) });
+    });
+    var blanks = rows.filter(function (r) { return r.amount === ''; }).length;
+    for (var i = blanks; i < nums.length; i++) rows.push({ name: '', amount: '', cat: 'خامات' });
+    return { rows: rows, nums: nums };
+  }
+  function onPhoto(file) {
+    S.ocr = { busy: true, rows: [], thumb: '', photo: '', note: '' }; S.err = ''; render();
+    readFile(file).then(function (r) {
+      S.ocr.thumb = r.thumb; render();
+      return api('uploadPhoto', { date: S.date, b64: r.b64 }, 100000);
+    }).then(function (u) {
+      var pr = parseOcr(u.text || ''), rows = pr.rows;
+      S.ocr.busy = false; S.ocr.photo = u.url; S.ocr.nums = pr.nums;
+      if (!rows.length) { rows = [{ name: '', amount: '', cat: 'خامات' }]; S.ocr.note = 'ما قدرتش أقرا بنود من الصورة. اكتبها بنفسك وإنت شايف الصورة فوق. الصورة اتحفظت.'; }
+      else S.ocr.note = pr.nums.length ? 'قريت أرقام وأسماء بس مش متربطين ببعض. اربط كل مبلغ بالبند بتاعه بنفسك (دوس على الرقم تحت)، وراجع الأسماء لأن القراءة ممكن تبقى ناقصة أو غلط.' : 'دي القراءة الأولية للخط. الأرقام والأسماء ممكن تبقى غلط، راجعها كلها.';
+      S.ocr.rows = rows; render();
+    }).catch(function (e) { S.ocr = null; S.err = emsg(e); render(); });
+  }
+  function harvestOcr() {
+    if (!S.ocr) return;
+    document.querySelectorAll('[data-o]').forEach(function (el) { var i = +el.getAttribute('data-i'), k = el.getAttribute('data-o'); if (!S.ocr.rows[i]) return; if (k === 'nm') S.ocr.rows[i].name = el.value; else if (k === 'am') S.ocr.rows[i].amount = digits(el.value).replace(/,/g, ''); else S.ocr.rows[i].cat = el.value; });
+  }
+
+  app.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t && t.id === 'cam' && t.files && t.files[0]) { onPhoto(t.files[0]); t.value = ''; }
+    else if (t && t.id === 'dpick') { S.date = t.value; S.edit = null; S.ocr = null; loadDay(t.value); }
+    else if (t && t.getAttribute && t.getAttribute('data-o')) { harvestOcr(); render(); }
+  });
+  app.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (t && t.getAttribute && t.getAttribute('data-o') === 'am') { harvestOcr(); var ok = S.ocr.rows.length > 0 && S.ocr.rows.every(function (r) { return String(r.name).trim() && numOrNull(r.amount) !== null; }); var b = document.querySelector('[data-act="osave"]'); if (b) b.disabled = !ok; t.classList.toggle('miss', numOrNull(t.value) === null); }
+    else if (t && t.getAttribute && t.getAttribute('data-o') === 'nm') { harvestOcr(); var ok2 = S.ocr.rows.length > 0 && S.ocr.rows.every(function (r) { return String(r.name).trim() && numOrNull(r.amount) !== null; }); var b2 = document.querySelector('[data-act="osave"]'); if (b2) b2.disabled = !ok2; }
+  });
+  app.addEventListener('click', function (ev) {
+    var el = ev.target; while (el && el !== app && !(el.getAttribute && el.getAttribute('data-act'))) el = el.parentNode;
+    if (!el || el === app) return;
+    var a = el.getAttribute('data-act'), id = el.getAttribute('data-id'), i = +el.getAttribute('data-i');
+    if (a === 'code') { var c = cleanKey(val('code')); if (c) { try { localStorage.setItem('ex-key', c); } catch (e) { } try { history.replaceState(null, '', location.pathname + '#' + c); } catch (e) { } location.reload(); } }
+    else if (a === 'install') { if (PWA.prompt) { PWA.prompt.prompt(); } }
+    else if (a === 'retry') { S.err = ''; if (S.role === 'admin' && S.tab === 'dash') loadDash(); else loadDay(S.date); }
+    else if (a === 'tab') { S.tab = el.getAttribute('data-t'); S.msg = ''; if (S.tab === 'dash') { if (!S.month) S.month = (S.today || S.date).slice(0, 7); loadDash(); } else render(); }
+    else if (a === 'mprev') { S.month = addMonth(S.month, -1); loadDash(); }
+    else if (a === 'mnext') { S.month = addMonth(S.month, 1); loadDash(); }
+    else if (a === 'payforce') { S.pay = null; S.payLoading = true; render(); api('payroll', { month: S.month, force: true }, 90000).then(function (p) { S.pay = p; S.payLoading = false; render(); }).catch(function (e) { S.payErr = emsg(e); S.payLoading = false; render(); }); }
+    else if (a === 'payreload') { loadDash(); }
+    else if (a === 'goday') { S.tab = 'day'; S.date = el.getAttribute('data-d'); loadDay(S.date); }
+    else if (a === 'saverev') { var r = numOrNull(val('rev')); if (String(val('rev')).trim() !== '' && r === null) { S.err = 'اكتب الإيراد أرقام بس.'; render(); return; } S.rev = String(val('rev')); run(api('setRevenue', { date: S.date, amount: r }), r === null ? 'اتمسح الإيراد' : 'اتسجل الإيراد'); }
+    else if (a === 'add') {
+      var nm = val('nm').trim(), am = numOrNull(val('am')), cat = val('cat'); S.nm = nm; S.am = val('am'); S.cat = cat;
+      if (!nm) { S.err = 'اكتب اسم البند.'; render(); return; }
+      if (am === null || am < 0) { S.err = 'اكتب المبلغ.'; render(); return; }
+      run(api('addItems', { date: S.date, items: [{ name: nm, amount: am, cat: cat }] }), 'اتسجل المصروف').then(function (d) { if (d) { S.nm = ''; S.am = ''; render(); } });
+    }
+    else if (a === 'edit') { S.edit = id; render(); }
+    else if (a === 'ecancel') { S.edit = null; render(); }
+    else if (a === 'esave') { var n2 = val('enm').trim(), a2 = numOrNull(val('eam')); if (!n2 || a2 === null) { S.err = 'اكتب البند والمبلغ.'; render(); return; } S.edit = null; run(api('updateItem', { id: id, name: n2, amount: a2, cat: val('ecat') }), 'اتعدل'); }
+    else if (a === 'del') { if (confirm('تحذف البند ده؟')) run(api('deleteItem', { id: id }), 'اتحذف'); }
+    else if (a === 'cam') { var f = document.getElementById('cam'); if (f) f.click(); }
+    else if (a === 'chip') { harvestOcr(); var tg = null; for (var q = 0; q < S.ocr.rows.length; q++) { if (S.ocr.rows[q].amount === '') { tg = S.ocr.rows[q]; break; } } if (tg) { tg.amount = S.ocr.nums[i]; S.ocr.nums.splice(i, 1); render(); } }
+    else if (a === 'orow-add') { harvestOcr(); S.ocr.rows.push({ name: '', amount: '', cat: 'خامات' }); render(); }
+    else if (a === 'orow-del') { harvestOcr(); S.ocr.rows.splice(i, 1); render(); }
+    else if (a === 'ocancel') { S.ocr = null; render(); }
+    else if (a === 'osave') {
+      harvestOcr();
+      var items = S.ocr.rows.map(function (r) { return { name: String(r.name).trim(), amount: numOrNull(r.amount), cat: r.cat, photo: S.ocr.photo }; });
+      if (items.some(function (x) { return !x.name || x.amount === null; })) { S.err = 'كل بند محتاج اسم ومبلغ.'; render(); return; }
+      run(api('addItems', { date: S.date, items: items }), 'اتسجلت ' + items.length + ' بند').then(function (d) { if (d) { S.ocr = null; render(); } });
+    }
+    else if (a === 'setpin') { doSetPin(); }
+    else if (a === 'skiplock') { try { localStorage.setItem('ex-lock-skip', '1'); } catch (e) { } S.locked = false; render(); }
+    else if (a === 'unlock') { doUnlock(); }
+    else if (a === 'bio') { tryBio().then(function () { S.locked = false; S.lockErr = ''; render(); }, function () { S.lockErr = 'ما اتأكدش بالبصمة. اكتب الرقم السري.'; render(); }); }
+  });
+  app.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.locked) { if (S.lockMode === 'unlock') doUnlock(); } });
+
+  window.addEventListener('beforeinstallprompt', function (e) { try { e.preventDefault(); } catch (x) { } PWA.prompt = e; render(); });
+  window.addEventListener('appinstalled', function () { PWA.prompt = null; render(); });
+  window.addEventListener('hashchange', function () { try { location.reload(); } catch (e) { } });
+  try { if ('serviceWorker' in navigator) navigator.serviceWorker.register(FILES.sw).then(function () { }, function () { }); } catch (e2) { }
+  setManifest();
+  if (!KEY) { render(); return; }
+  render();
+  loadDay('');
+})();
+</script>
+</body>
+</html>
