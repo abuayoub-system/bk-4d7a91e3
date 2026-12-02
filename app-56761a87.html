@@ -117,6 +117,7 @@ h1 { margin: 8px 0 0; font-size: 22px; color: #C9A24B; }
 <script>
 (function () {
   'use strict';
+  var VIEW0 = false; try { VIEW0 = /[?&]view=(statement|stmt)/.test(location.search || ''); } catch (e) { }
   var API = "https://script.google.com/macros/s/AKfycbyuMst0lYsGy1qiHpxBWTScSBpTZAT3ii-0Vx-_e77UNKYde5wo2fScB9tDX-iLbhvJ9Q/exec";
   var FILES = { sw: "2-sw-d09b60a2.js", i192: "6-ic-e9cb3aec.png", i512: "7-ic-abacf8e7.png", mask: "8-ic-087d9cfd.png" };
   var CATS = ['خامات', 'مرتبات', 'إيجار', 'كهربا ومياه', 'صيانة', 'أخرى'];
@@ -135,7 +136,7 @@ h1 { margin: 8px 0 0; font-size: 22px; color: #C9A24B; }
   } catch (e1) { KEY = cleanKey(location.hash) || qKey(); }
 
   /* ---------- state ---------- */
-  var S = { view: (/[?&]view=(statement|stmt)/.test(location.search || '') ? 'stmt' : 'day'), mode: 'exp', qa: '', qn: '', role: '', tab: 'day', date: '', today: '', day: null, dash: null, pay: null, payErr: '', month: '', busy: false, err: '', msg: '',
+  var S = { view: VIEW0 ? 'stmt' : 'day', mode: 'exp', qa: '', qn: '', role: '', tab: 'day', date: '', today: '', day: null, dash: null, pay: null, payErr: '', month: '', busy: false, err: '', msg: '',
             rev: '', nm: '', am: '', cat: 'خامات', edit: null, ocr: null, locked: false, lockMode: '', lockErr: '', loading: true, payLoading: false };
   var PWA = { prompt: null };
 
@@ -198,8 +199,14 @@ h1 { margin: 8px 0 0; font-size: 22px; color: #C9A24B; }
   }
 
   /* ---------- lock (admin only) ---------- */
-  function lockCfg() { try { return JSON.parse(localStorage.getItem('ex-lock-' + KEY.slice(0, 6)) || 'null'); } catch (e) { return null; } }
-  function saveLock(c) { try { localStorage.setItem('ex-lock-' + KEY.slice(0, 6), JSON.stringify(c)); } catch (e) { } }
+  function lockCfg() {
+    try {
+      var g = JSON.parse(localStorage.getItem('ex-lock') || 'null'); if (g && g.hash) return g;
+      for (var i = 0; i < localStorage.length; i++) { var nm = localStorage.key(i); if (nm && nm.indexOf('ex-lock-') === 0 && nm !== 'ex-lock-skip') { var o = JSON.parse(localStorage.getItem(nm) || 'null'); if (o && o.hash) { localStorage.setItem('ex-lock', JSON.stringify(o)); return o; } } }
+    } catch (e) { }
+    return null;
+  }
+  function saveLock(c) { try { localStorage.setItem('ex-lock', JSON.stringify(c)); } catch (e) { } }
   function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
   function b64(buf) { var s = ''; new Uint8Array(buf).forEach(function (b) { s += String.fromCharCode(b); }); return btoa(s); }
   function unb64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; }
@@ -223,22 +230,21 @@ h1 { margin: 8px 0 0; font-size: 22px; color: #C9A24B; }
     return navigator.credentials.get({ publicKey: { challenge: chall, rpId: location.hostname, allowCredentials: [{ type: 'public-key', id: unb64(c.cred), transports: ['internal'] }], userVerification: 'required', timeout: 60000 } });
   }
   function initLock() {
-    if (S.role !== 'admin') { S.locked = false; return; }
     var c = lockCfg();
-    var skipped = false; try { skipped = localStorage.getItem('ex-lock-skip') === '1'; } catch (e) { }
+    var skipped = false; try { skipped = S.role === 'admin' && localStorage.getItem('ex-lock-skip') === '1'; } catch (e) { }
     if (c && c.hash) { S.locked = true; S.lockMode = 'unlock'; try { sessionStorage.removeItem('ex-unlocked'); } catch (e) { } }
     else if (!skipped) { S.locked = true; S.lockMode = 'setup'; }
   }
   function lockHtml() {
     var h = '<div class="lock"><div class="box"><div class="logo">م</div><h1>مصاريف أبو أيوب</h1>';
     if (S.lockMode === 'setup') {
-      h += '<div class="sub">اقفل تطبيق المسؤول برقم سري. هتدخل بيه، وبالبصمة أو الوش لو موبايلك بيدعم.</div>' +
+      h += '<div class="sub">اقفل التطبيق برقم سري واحد. هتدخل بيه، وبالبصمة أو الوش لو موبايلك بيدعم.</div>' +
         '<input class="in pin" id="pin1" type="password" inputmode="numeric" maxlength="8" placeholder="رقم سري (٤ لـ ٨ أرقام)" autocomplete="off">' +
         '<input class="in pin" id="pin2" type="password" inputmode="numeric" maxlength="8" placeholder="أكتبه تاني" autocomplete="off">' +
         (bioOk() ? '<label class="small" style="display:flex;gap:8px;align-items:center;justify-content:center;margin:8px 0"><input type="checkbox" id="bio" checked> فعّل البصمة / الوش كمان</label>' : '') +
         (S.lockErr ? '<div class="err">' + esc(S.lockErr) + '</div>' : '') +
         '<button class="btn full mt" data-act="setpin">تفعيل القفل</button>' +
-        '<button class="btn ghost full mt" data-act="skiplock">مش دلوقتي</button>' +
+        (S.role === 'admin' ? '<button class="btn ghost full mt" data-act="skiplock">مش دلوقتي</button>' : '') +
         '<div class="small mt">القفل ده بيحمي من أي حد يمسك موبايلك. الرقم محفوظ على الموبايل ده بس، ولو نسيته امسح بيانات الموقع وافتح اللينك تاني.</div>';
     } else {
       var c = lockCfg();
@@ -272,7 +278,7 @@ h1 { margin: 8px 0 0; font-size: 22px; color: #C9A24B; }
   var hiddenAt = 0;
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) hiddenAt = Date.now();
-    else if (hiddenAt && Date.now() - hiddenAt > 60000 && S.role === 'admin') { var c = lockCfg(); if (c && c.hash) { S.locked = true; S.lockMode = 'unlock'; S.lockErr = ''; render(); } }
+    else if (hiddenAt && Date.now() - hiddenAt > 60000) { var c = lockCfg(); if (c && c.hash) { S.locked = true; S.lockMode = 'unlock'; S.lockErr = ''; render(); } }
   });
 
   /* ---------- rendering ---------- */
