@@ -79,6 +79,11 @@ h1 { margin: 8px 0 0; font-size: 22px; color: #C9A24B; }
 .item .nm { flex: 1; font-size: 16px; }
 .item .am { font-weight: 700; color: #C9A24B; direction: ltr; }
 .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; background: rgba(201,162,75,.2); color: #e8cf8f; margin-inline-start: 6px; }
+.hrow { display: flex; align-items: center; gap: 10px; padding: 14px 4px; border-bottom: 1px solid rgba(255,255,255,.1); cursor: pointer; font-size: 16px; }
+.hrow .hd1 { flex: 1; }
+.hrow .am { font-weight: 700; color: #C9A24B; direction: ltr; }
+.hrow .chev { color: #C9A24B; width: 18px; text-align: center; }
+.hbody { padding: 2px 8px 8px 8px; background: rgba(255,255,255,.04); border-radius: 10px; margin: 4px 0; }
 .small { font-size: 13px; color: #b9c4d6; }
 .err { background: #7a1f1f; padding: 10px; border-radius: 10px; margin: 10px 0; }
 .ok { color: #8be0a8; }
@@ -137,7 +142,7 @@ h1 { margin: 8px 0 0; font-size: 22px; color: #C9A24B; }
 
   /* ---------- state ---------- */
   var S = { view: VIEW0 ? 'stmt' : 'day', mode: 'exp', qa: '', qn: '', role: '', tab: 'day', date: '', today: '', day: null, dash: null, pay: null, payErr: '', month: '', busy: false, err: '', msg: '',
-            rev: '', nm: '', am: '', cat: 'خامات', edit: null, ocr: null, locked: false, lockMode: '', lockErr: '', loading: true, payLoading: false };
+            rev: '', nm: '', am: '', cat: 'خامات', edit: null, ocr: null, locked: false, lockMode: '', lockErr: '', loading: true, payLoading: false, hist: null, histOpen: {}, histErr: '', histLoading: false };
   var PWA = { prompt: null };
 
   /* ---------- helpers ---------- */
@@ -305,6 +310,26 @@ h1 { margin: 8px 0 0; font-size: 22px; color: #C9A24B; }
     return h + '</div>';
   }
 
+  function histHtml() {
+    var h = '<div class="card"><h2>الأيام السابقة</h2>';
+    if (S.histErr) return h + '<div class="small">مش قادر أحمّل الأيام السابقة. <button class="btn ghost sm" data-act="hretry">حاول تاني</button></div></div>';
+    if (!S.hist) return h + '<div class="small">جاري التحميل...</div></div>';
+    if (!S.hist.days.length) return h + '<div class="small">مفيش أيام سابقة لسه.</div></div>';
+    S.hist.days.forEach(function (x) {
+      var open = !!S.histOpen[x.d];
+      h += '<div class="hrow" data-act="hday" data-d="' + esc(x.d) + '"><span class="chev">' + (open ? '▴' : '▾') + '</span><span class="hd1">' + esc(dlabel(x.d)) + '</span><span class="am">' + fmt(x.total) + '</span></div>';
+      if (open) {
+        h += '<div class="hbody">';
+        x.items.forEach(function (it) { h += '<div class="item"><div class="nm">' + esc(it.name) + '<span class="tag">' + esc(it.cat) + '</span></div><div class="am">' + fmt(it.amount) + '</div></div>'; });
+        h += '<div class="item"><div class="nm"><b>الإجمالي</b></div><div class="am">' + fmt(x.total) + '</div></div></div>';
+      }
+    });
+    return h + '</div>';
+  }
+  function loadHist() {
+    if (S.histLoading) return; S.histLoading = true; S.histErr = '';
+    api('history', {}, 30000).then(function (d) { S.hist = d; S.histLoading = false; S.histErr = ''; render(); }).catch(function () { S.histLoading = false; S.histErr = 'x'; render(); });
+  }
   function dayHtml() {
     var d = S.day, h = '';
     if (!d) return '<div class="spin">جاري التحميل...</div>';
@@ -348,12 +373,11 @@ h1 { margin: 8px 0 0; font-size: 22px; color: #C9A24B; }
     var D = S.dash, h = '';
     h += '<div class="card"><div class="row"><button class="btn ghost sm" data-act="mprev">‹</button><div class="grow center"><b>' + esc(mlabel(S.month)) + '</b></div><button class="btn ghost sm" data-act="mnext">›</button></div></div>';
     if (!D) return h + '<div class="spin">جاري تحميل اللوحة...</div>';
-    var t = D.totals, net = (t.rev || t.exp) ? (t.rev - t.exp) : null;
+    var t = D.totals;
     h += '<div class="card"><h2>ملخص الشهر</h2><div class="grid2">' +
       '<div class="stat"><b>' + (t.rev || D.days.some(function (x) { return x.rev !== null; }) ? fmt(t.rev) : '—') + '</b><span>الإيراد المسجل</span></div>' +
       '<div class="stat"><b>' + fmt(t.exp) + '</b><span>المصاريف المسجلة</span></div>' +
-      '<div class="stat wide"><b>' + (net === null ? '—' : fmt(net)) + '</b><span>صافي النقدية المسجلة (الإيراد − المصاريف)</span></div></div>' +
-      (t.noRevDays ? '<div class="warn">فيه ' + t.noRevDays + ' يوم فيه مصاريف ومفيش إيراد متسجل. الصافي ممكن يكون أقل من الحقيقي.</div>' : '') +
+      '</div>' +
       '<div class="small mt">الأرقام دي المسجل في التطبيق بس. المرتبات مش محسوبة هنا (شوف الكارت الجاي).</div></div>';
     h += '<div class="card"><h2>النهارده</h2><div class="grid2"><div class="stat"><b>' + fmt(D.todayRow.rev) + '</b><span>إيراد</span></div><div class="stat"><b>' + fmt(D.todayRow.exp) + '</b><span>مصاريف</span></div></div></div>';
     h += '<div class="card"><h2>الأسابيع (من السبت)</h2>';
@@ -379,7 +403,7 @@ h1 { margin: 8px 0 0; font-size: 22px; color: #C9A24B; }
     else if (S.pay) {
       var P = S.pay;
       h += '<div class="grid2"><div class="stat"><b>' + fmt(P.advances) + '</b><span>سلف وسحوبات اتدفعت للعمال</span></div><div class="stat"><b>' + fmt(P.estimate) + '</b><span>تقدير المرتبات المستحقة</span></div></div>' +
-        '<div class="small mt">السلف مأخوذة من شيتات الحضور وبتتحسب لوحدها. التقدير (ساعات الحضور ÷ ساعات اليوم × اليومية) مجرد تقدير ومش داخل في صافي النقدية لحد ما نتفق على طريقة حساب المرتبات. لو كتبت مرتبات في المصاريف هنا، متتحسبش مرتين.</div>';
+        '<div class="small mt">السلف مأخوذة من شيتات الحضور وبتتحسب لوحدها. التقدير (ساعات الحضور ÷ ساعات اليوم × اليومية) مجرد تقدير ومش داخل في المصاريف المسجلة لحد ما نتفق على طريقة حساب المرتبات. لو كتبت مرتبات في المصاريف هنا، متتحسبش مرتين.</div>';
       var any = P.workers.filter(function (w) { return w.name || w.advances || w.hours; });
       if (any.length) { h += '<table class="tbl mt"><tr><th>العامل</th><th class="num">سلف</th><th class="num">تقدير</th></tr>'; any.forEach(function (w) { h += '<tr><td>' + esc(w.name || ('عامل ' + w.n)) + '</td><td class="num">' + fmt(w.advances) + '</td><td class="num">' + fmt(w.est) + '</td></tr>'; }); h += '</table>'; }
       if (P.sheetFrom && (S.month + '-01' < P.sheetFrom || S.month > P.sheetTo.slice(0, 7))) h += '<div class="warn">شيتات الحضور بتغطي من ' + esc(P.sheetFrom) + ' لحد ' + esc(P.sheetTo) + '، والشهر ده خارجها.</div>';
@@ -409,6 +433,7 @@ h1 { margin: 8px 0 0; font-size: 22px; color: #C9A24B; }
       if (S.role === 'admin') h += '<div class="tabs"><button class="tab' + (S.tab === 'dash' ? ' on' : '') + '" data-act="tab" data-t="dash">لوحة التحكم</button><button class="tab' + (S.tab === 'day' ? ' on' : '') + '" data-act="tab" data-t="day">إدخال يوم</button></div>';
       if (S.role === 'admin' && S.tab === 'day') h += '<div class="card"><input class="in" type="date" id="dpick" value="' + esc(S.date) + '"></div>';
       h += (S.role === 'admin' && S.tab === 'dash') ? dashHtml() : dayHtml();
+      if (S.role !== 'admin') h += histHtml();
       h += installHtml();
     }
     var keep = document.activeElement && document.activeElement.id; var kv = keep ? document.activeElement.value : null;
@@ -427,6 +452,7 @@ h1 { margin: 8px 0 0; font-size: 22px; color: #C9A24B; }
     return api('dayView', { date: date || S.date || '' }).then(function (d) {
       var first = !S.role; S.role = d.role; setDay(d); S.loading = false; S.err = '';
       if (first) { initLock(); setManifest(); }
+      if (d.role !== 'admin' && (!S.hist || S.hist.today !== d.today)) loadHist();
       render();
     }).catch(function (e) { S.loading = false; S.err = emsg(e); render(); });
   }
@@ -514,6 +540,8 @@ h1 { margin: 8px 0 0; font-size: 22px; color: #C9A24B; }
     else if (a === 'mnext') { S.month = addMonth(S.month, 1); loadDash(); }
     else if (a === 'payforce') { S.pay = null; S.payLoading = true; render(); api('payroll', { month: S.month, force: true }, 90000).then(function (p) { S.pay = p; S.payLoading = false; render(); }).catch(function (e) { S.payErr = emsg(e); S.payLoading = false; render(); }); }
     else if (a === 'payreload') { loadDash(); }
+    else if (a === 'hday') { var hd = el.getAttribute('data-d'); S.histOpen[hd] = !S.histOpen[hd]; render(); }
+    else if (a === 'hretry') { loadHist(); }
     else if (a === 'goday') { S.tab = 'day'; S.date = el.getAttribute('data-d'); loadDay(S.date); }
     else if (a === 'saverev') { var r = numOrNull(val('rev')); if (String(val('rev')).trim() !== '' && r === null) { S.err = 'اكتب الإيراد أرقام بس.'; render(); return; } S.rev = String(val('rev')); run(api('setRevenue', { date: S.date, amount: r }), r === null ? 'اتمسح الإيراد' : 'اتسجل الإيراد'); }
     else if (a === 'add') {
