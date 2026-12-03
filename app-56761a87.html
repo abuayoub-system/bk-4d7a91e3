@@ -317,11 +317,11 @@ h1 { margin: 8px 0 0; font-size: 22px; color: #C9A24B; }
     if (!S.hist.days.length) return h + '<div class="small">مفيش أيام سابقة لسه.</div></div>';
     S.hist.days.forEach(function (x) {
       var open = !!S.histOpen[x.d];
-      h += '<div class="hrow" data-act="hday" data-d="' + esc(x.d) + '"><span class="chev">' + (open ? '▴' : '▾') + '</span><span class="hd1">' + esc(dlabel(x.d)) + '</span><span class="am">' + fmt(x.total) + '</span></div>';
+      h += '<div class="hrow" data-act="hday" data-d="' + esc(x.d) + '"><span class="chev">' + (open ? '▴' : '▾') + '</span><span class="hd1">' + esc(dlabel(x.d)) + '<div class="small">مصاريف ' + fmt(x.items.length ? x.total : null) + ' · إيراد ' + fmt(x.rev === undefined ? null : x.rev) + '</div></span></div>';
       if (open) {
         h += '<div class="hbody">';
         x.items.forEach(function (it) { h += '<div class="item"><div class="nm">' + esc(it.name) + '<span class="tag">' + esc(it.cat) + '</span></div><div class="am">' + fmt(it.amount) + '</div></div>'; });
-        h += '<div class="item"><div class="nm"><b>الإجمالي</b></div><div class="am">' + fmt(x.total) + '</div></div></div>';
+        h += '<div class="item"><div class="nm"><b>الإجمالي</b></div><div class="am">' + fmt(x.items.length ? x.total : null) + '</div></div><div class="item"><div class="nm"><b>صافي الإيراد</b></div><div class="am">' + fmt(x.rev === undefined ? null : x.rev) + '</div></div></div>';
       }
     });
     return h + '</div>';
