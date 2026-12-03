@@ -321,7 +321,7 @@ h1 { margin: 8px 0 0; font-size: 22px; color: #C9A24B; }
       if (open) {
         h += '<div class="hbody">';
         x.items.forEach(function (it) { h += '<div class="item"><div class="nm">' + esc(it.name) + '<span class="tag">' + esc(it.cat) + '</span></div><div class="am">' + fmt(it.amount) + '</div></div>'; });
-        h += '<div class="item"><div class="nm"><b>الإجمالي</b></div><div class="am">' + fmt(x.items.length ? x.total : null) + '</div></div><div class="item"><div class="nm"><b>صافي الإيراد</b></div><div class="am">' + fmt(x.rev === undefined ? null : x.rev) + '</div></div></div>';
+        h += '<div class="grid2 mt"><div class="stat"><b>' + fmt(x.items.length ? x.total : null) + '</b><span>صافي إجمالي المصاريف</span></div><div class="stat"><b>' + fmt(x.rev === undefined ? null : x.rev) + '</b><span>صافي الإيراد</span></div></div></div>';
       }
     });
     return h + '</div>';
